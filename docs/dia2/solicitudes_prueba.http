@@ -1,0 +1,45 @@
+### 1. Registrar producto valido
+POST http://127.0.0.1:8000/productos/
+Content-Type: application/json
+
+{
+  "IdProducto": 10,
+  "nombre": "Leche Entera",
+  "categoria": "Lacteos",
+  "precio": 1.25,
+  "stock": 20,
+  "limite": 5,
+  "fecha_vencimiento": "2027-06-15"
+}
+
+### 2. Listar todos los productos
+GET http://127.0.0.1:8000/productos/
+
+### 3. Buscar por codigo o nombre
+GET http://127.0.0.1:8000/productos/buscar/Leche
+
+### 4. Buscar por ID existente
+GET http://127.0.0.1:8000/productos/10
+
+### 5. Buscar por ID inexistente (debe dar 404)
+GET http://127.0.0.1:8000/productos/999
+
+### 6. Modificar producto (stock 0 -> cambia a inactivo)
+PUT http://127.0.0.1:8000/productos/10
+Content-Type: application/json
+
+{
+  "IdProducto": 10,
+  "nombre": "Leche Entera",
+  "categoria": "Lacteos",
+  "precio": 1.30,
+  "stock": 0,
+  "limite": 5,
+  "fecha_vencimiento": "2027-06-15"
+}
+
+### 7. Exportar inventario a CSV
+GET http://127.0.0.1:8000/productos/exportar/csv
+
+### 8. Desactivar producto (DELETE logico)
+DELETE http://127.0.0.1:8000/productos/10

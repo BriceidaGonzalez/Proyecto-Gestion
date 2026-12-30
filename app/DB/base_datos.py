@@ -60,3 +60,19 @@ def desactivar_producto(IdProducto):
     cursor.execute("""Update producto set estado = 'inactivo' where IdProducto = ? """, (IdProducto,))
     conexion.commit()
     conexion.close()
+
+def buscar_productos_db(termino: str):
+    conexion = obtener_conexion()
+    cursor = conexion.cursor()
+    like_termino = f"%{termino}%"
+    cursor.execute(
+        """
+        SELECT IdProducto, nombre, categoria, precio, stock, limite, fecha_vencimiento, estado
+        FROM producto
+        WHERE CAST(IdProducto AS TEXT) LIKE ? OR nombre LIKE ?
+        """,
+        (like_termino, like_termino),
+    )
+    filas = cursor.fetchall()
+    conexion.close()
+    return filas
